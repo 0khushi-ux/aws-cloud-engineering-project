@@ -257,9 +257,107 @@ Access Logs  Error Logs
 - Collecting Apache logs automatically.
 - Monitoring and troubleshooting web servers.
 
-## Result
+---
 
-Successfully configured AWS CloudWatch Logs to automatically collect and monitor Apache access and error logs from an EC2 instance.
+## Task 5: CloudWatch Alarm and SNS Email Notification Testing
 
-**Status:** Completed  
-**Category:** AWS Cloud Monitoring
+**Status: Completed**
+
+### Objective
+Configure CloudWatch alarms to monitor EC2 CPU utilization and send automated email notifications through Amazon SNS.
+
+### Implementation
+
+**1. Created SNS Topic**
+- Topic Name: `cloudops-cpu-alerts`
+- Protocol: Email
+- Subscription: Confirmed
+
+**2. Created CloudWatch CPU Alarm**
+
+| Parameter | Configuration |
+|---|---|
+| Alarm Name | `cloudops-high-cpu-alarm` |
+| Metric | CPUUtilization |
+| Statistic | Average |
+| Period | 5 minutes |
+| Threshold | Greater than 70% |
+| Datapoints | 1 out of 1 |
+| Notification | Amazon SNS |
+
+**3. Configured Email Notifications**
+- Connected CloudWatch alarm to the SNS topic.
+- Confirmed the email subscription.
+
+**4. Tested Alarm Notifications**
+
+- Temporarily changed the CPU alarm threshold from 70% to 0.1%.
+- CloudWatch detected CPU utilization above the temporary threshold.
+- Alarm state successfully changed from `OK` to `In alarm`.
+- Received the SNS email notification successfully.
+- Restored the original CPU threshold to 70%.
+
+### Evidence
+
+**1. CloudWatch Alarm Triggered**
+
+<img width="808" height="312" alt="image" src="https://github.com/user-attachments/assets/7f29f78d-4a37-40a0-a264-e97266ac7d43" />
+
+### Results
+- CloudWatch alarm successfully created.
+- SNS email subscription confirmed.
+- Alarm triggering successfully tested.
+- Email notification received successfully.
+- Original alarm threshold restored.
+
+### Key Learnings
+- CloudWatch alarm configuration.
+- SNS email notification integration.
+- Automated EC2 monitoring.
+- Alarm state management and testing.
+
+### Outcome
+Successfully configured and tested automated EC2 CPU monitoring with CloudWatch and SNS email notifications.
+
+---
+
+## Day 3: Final Summary
+
+Successfully implemented AWS CloudWatch monitoring for the EC2 web server.
+
+### Completed Tasks
+
+| Task | Description | Status |
+|---|---|---|
+| Task 1 | EC2 CPU Monitoring | Completed |
+| Task 2 | Performance and Health Monitoring | Completed |
+| Task 3 | CloudWatch CPU Alarm | Completed |
+| Task 4 | CloudWatch Logs Monitoring | Completed |
+| Task 5 | SNS Email Notification Testing | Completed |
+
+### AWS Services Used
+- Amazon EC2
+- Amazon CloudWatch
+- Amazon CloudWatch Logs
+- CloudWatch Agent
+- AWS IAM
+- Amazon SNS
+
+### Technical Skills Practiced
+- EC2 performance monitoring.
+- CPU and network metrics analysis.
+- Instance health monitoring.
+- CloudWatch alarm configuration.
+- SNS email notifications.
+- Apache access and error log collection.
+- CloudWatch Agent configuration.
+- Cloud troubleshooting.
+
+### Final Outcome
+
+Successfully configured AWS CloudWatch monitoring to track EC2 performance, collect Apache web server logs, and send automated email notifications when CPU utilization exceeds a defined threshold.
+
+**Day 3 Status: Completed**
+
+**Category:** AWS Cloud Monitoring and Operations
+
