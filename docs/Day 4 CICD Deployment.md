@@ -243,6 +243,10 @@ The following security practices were implemented:
 | Automated deployment | Used AWS Systems Manager Run Command |
 | Deployment verification | Checked GitHub Actions status and tested the updated website in a browser |
 
+##Screenshot 
+
+<img width="744" height="430" alt="image" src="https://github.com/user-attachments/assets/8d7908d7-6909-48a1-9085-a5c25e5f3b2f" />
+
 ## 12. Skills Learned
 
 By completing Day 4, I gained practical experience with:
