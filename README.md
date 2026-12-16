@@ -148,21 +148,63 @@ EC2 Instance → CloudWatch Metrics and Logs → CloudWatch Alarm → Amazon SNS
 
 ---
 
-## 6. CI/CD Deployment Process
+## 6.CI/CD Deployment Verification
 
-The automated deployment workflow operates as follows:
+After configuring GitHub Actions, AWS OIDC authentication, and Systems Manager (SSM), I tested the deployment workflow by pushing changes to the `main` branch.
 
-1. A website code change is pushed to the GitHub `main` branch.
-2. GitHub Actions triggers the deployment workflow.
-3. GitHub authenticates with AWS using OIDC.
-4. AWS STS provides temporary credentials through the configured IAM role.
-5. GitHub Actions invokes AWS Systems Manager Run Command.
-6. Systems Manager executes the deployment commands on EC2.
-7. Website content is updated in the Apache web directory.
-8. The workflow checks the command execution result.
+The GitHub Actions workflow completed successfully, including runs for:
 
-**Security implementation:** OIDC provides temporary AWS credentials without requiring long-lived AWS access keys in GitHub.
+- Initial EC2 deployment workflow setup.
+- AWS OIDC authentication configuration.
+- Automated website deployment using AWS Systems Manager.
+- Website content updates through GitHub Actions.
 
+The workflow uses OIDC to request temporary AWS credentials through an IAM role. AWS Systems Manager then executes deployment commands on the EC2 instance.
+
+The workflow also checks the SSM command execution status and reports deployment failures.
+
+**GitHub Actions Execution Results**
+
+All four workflow runs shown below completed successfully.
+
+### CI/CD Deployment Verification
+
+After configuring GitHub Actions, AWS OIDC authentication, and Systems Manager (SSM), I tested the deployment workflow by pushing changes to the `main` branch.
+
+The GitHub Actions workflow completed successfully, including runs for:
+
+- Initial EC2 deployment workflow setup.
+- AWS OIDC authentication configuration.
+- Automated website deployment using AWS Systems Manager.
+- Website content updates through GitHub Actions.
+
+The workflow uses OIDC to request temporary AWS credentials through an IAM role. AWS Systems Manager then executes deployment commands on the EC2 instance.
+
+The workflow also checks the SSM command execution status and reports deployment failures.
+
+**GitHub Actions Execution Results**
+
+All four workflow runs shown below completed successfully.
+
+<img width="1414" height="732" alt="image" src="https://github.com/user-attachments/assets/65d40c45-9eb4-4f86-830e-d6d4498aa393" />
+
+**Validation Summary**
+
+- GitHub Actions workflow: Successful
+- OIDC authentication: Workflow completed using the configured AWS role
+- SSM deployment: Workflow completed successfully
+- Deployment status verification: Implemented in the workflow
+
+This confirmed that the CI/CD pipeline could execute automated deployment tasks without storing long-term AWS access keys in GitHub
+
+**Validation Summary**
+
+- GitHub Actions workflow: Successful
+- OIDC authentication: Workflow completed using the configured AWS role
+- SSM deployment: Workflow completed successfully
+- Deployment status verification: Implemented in the workflow
+
+This confirmed that the CI/CD pipeline could execute automated deployment tasks without storing long-term AWS access keys in GitHub.
 ---
 
 ## 7. Monitoring and Alerting
