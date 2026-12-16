@@ -194,10 +194,10 @@ The deployment workflow follows the principle of least privilege for the tested 
 
 ---
 
-## 9. Repository Structure
+## ## 9. Repository Structure
 
 ```text
-secure-aws-web-hosting-deployment/
+aws-cloud-infrastructure-automation/
 │
 ├── .github/
 │   └── workflows/
@@ -208,9 +208,9 @@ secure-aws-web-hosting-deployment/
 │   ├── day-2-ec2-hosting/
 │   ├── day-3-monitoring-alerting/
 │   ├── day-4-cicd-deployment/
-│   ├── day-5-iam-security/
-│   └── day-7-architecture/
-│       └── aws-architecture.png
+│   └── day-5-iam-security/
+│
+├── aws-architecture.md
 │
 └── README.md
 ```
