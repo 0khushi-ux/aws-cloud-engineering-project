@@ -39,7 +39,7 @@ The project demonstrates practical implementation of AWS infrastructure, Linux-b
 
 ## 3. AWS Architecture
 
-![Secure AWS Web Hosting and Deployment Architecture](docs/day-7-architecture/aws-architecture.png)
+<img width="945" height="634" alt="image" src="https://github.com/user-attachments/assets/2ce0145f-9503-44bd-b72f-8828f2ae9e1d" />
 
 **Cloud Region:** Asia Pacific (Mumbai)  
 **AWS Region Code:** `ap-south-1`
