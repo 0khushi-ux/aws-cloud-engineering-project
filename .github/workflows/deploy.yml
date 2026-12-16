@@ -1,0 +1,24 @@
+
+name: Deploy Website to EC2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/day-2-ec2-hosting/**'
+      - '.github/workflows/deploy.yml'
+
+jobs:
+  deploy:
+    name: Deploy website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Confirm website source
+        run: |
+          test -f docs/day-2-ec2-hosting/index.html
+          echo "Website source found successfully!"
