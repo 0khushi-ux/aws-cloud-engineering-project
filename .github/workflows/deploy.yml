@@ -9,16 +9,24 @@ on:
       - 'docs/day-2-ec2-hosting/**'
       - '.github/workflows/deploy.yml'
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   deploy:
-    name: Deploy website
+    name: Authenticate with AWS
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Confirm website source
-        run: |
-          test -f docs/day-2-ec2-hosting/index.html
-          echo "Website source found successfully!"
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
